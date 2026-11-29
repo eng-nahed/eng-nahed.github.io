@@ -355,7 +355,7 @@ body{font-size:var(--fs)!important}
 .kz-dls{display:flex;flex-direction:column;gap:8px;padding:2px 0}
 .kz-dl{font:inherit;display:flex;flex-direction:column;align-items:center;text-align:center;line-height:1.25;width:100%;color:#fff;background:#05ABFF;border:2px solid #FFD600;border-radius:14px;padding:6px 10px;cursor:pointer;position:relative}
 .kz-dl small{font-size:14px;font-weight:700}.kz-dl b{font-size:18px;font-weight:800}
-.kz-dl.on{background:#053FAD}
+.kz-dl.on{background:#FF7E1C}
 .kz-dl .kz-dn{position:absolute;top:6px;left:8px;background:#18A957;color:#fff;border-radius:50%;width:22px;height:22px;display:grid;place-items:center;font-size:13px}
 .kz-dl .lk{position:absolute;top:4px;left:8px;font-size:14px}
 .kz-dl.kz-dsoon{opacity:.75;border-style:dashed;cursor:default;background:#fff;color:#076FEC}
@@ -375,6 +375,16 @@ html,body{overscroll-behavior-y:contain}
 .kz-timer.low{background:#FF7E1C}
 .kz-exstart{background:#FFF6E2;border:4px solid #FFD600;border-radius:20px;padding:16px;text-align:center;color:#076FEC;font-size:20px;line-height:1.9;margin-top:16px}.kz-exstart h2{margin:0 0 6px}
 .kz-bar .kz-where i.wsep::before,.kz-pin .kz-where i.wsep::before{content:none!important}
+
+.kz-where{align-items:center;gap:8px}
+.kz-where .wbk,.lgcur{height:36px;box-sizing:border-box;font-size:clamp(14px,1.9vw,17px)!important;font-weight:800;color:#fff;border:2px solid #FFD600;border-radius:999px;padding:0 14px;display:inline-flex;align-items:center;justify-content:center;white-space:nowrap;line-height:1}
+.kz-where .wbk.wl{background:#05ABFF}
+.kz-where .wbk.wc{background:#FF7E1C}
+.lgcur{background:#FF7E1C}
+@media(max-width:860px){.kz-bar .wbk.wl{display:none}.kz-bar .kz-where{flex:1;min-width:0}.kz-bar .wbk.wc{white-space:normal;line-height:1.1;font-size:13px!important;padding:0 8px;min-width:0}.kz-bar .lgcur{font-size:13px!important;padding:0 8px}}
+@media(min-width:861px){.kz-where .wbk,.lgcur{min-width:150px}.kz-where .wbk.wc{min-width:230px}}
+.kz-bar .lgcur{background:#FF7E1C!important;height:36px}
+@media(max-width:860px){.kz-bar #mbtn{height:36px;font-size:14px!important;padding:0 10px;border-radius:999px;display:inline-flex;align-items:center}.kz-bar .wbk.wc{height:40px}}
 </style><style>
 #nameov{position:fixed;inset:0;z-index:9999;background:rgba(5,63,173,.88);display:flex;align-items:center;justify-content:center;padding:20px}
 #nameov .nb{background:#FFF6E2;border:4px solid var(--yellow);border-radius:22px;padding:26px 22px;max-width:420px;width:100%;text-align:center;color:var(--navy)}
@@ -2567,7 +2577,7 @@ function mainHTML(){
  const GL=GATES_N();if(!GL.some(x=>x[0]===tab))tab=GL[0][0];if(document.getElementById('shzov'))shzClose();
  let body=tab===5?sharhHTML():tab===1?deckHTML():tab===6?wordHTML():tab===2?tadarrabHTML():(EXOPEN()?examHTML():exLockHTML());
  return `<div class="kz-pin"><div class="kz-where">${whereHTML()}${LGD()}</div><div class="kz-tabs" role="tablist">`+GL.map(([i,g])=>`<button type="button" class="kz-tab${i===tab?' on':''}" data-tab="${i}">${g}${i===4&&!EXOPEN()?'<span class="lk"> 🔒</span>':''}</button>`).join('')+`</div>${exTimerHTML()}</div>`+body}
-const whereHTML=()=>{const l=AXES[cur[0]].ls[0];return `<button type="button" class="wbk wl" data-wh="list">${T('الدروس','Dersler','Lessons','שיעורים','Lektionen','Lessen')}</button><i class="wsep">‹</i><button type="button" class="wbk" data-wh="cur"><span class="w w2">${T('الدرس','Ders','Lesson','שיעור','Lektion','Les')} ${cur[0]+1}</span><span class="ltn">${l.t}</span></button>`};
+const whereHTML=()=>{const l=AXES[cur[0]].ls[0],i=cur[0];return `<button type="button" class="wbk wl" data-wh="list">${T('الدروس','Dersler','Lessons','שיעורים','Lektionen','Lessen')}</button><button type="button" class="wbk wc" data-wh="cur">${T('الدرس '+ORD[i],'Ders '+(i+1),'Lesson '+(i+1),'שיעור '+(i+1),'Lektion '+(i+1),'Les '+(i+1))}: <span class="ltn">${l.t}</span></button>`};
 function platHTML(){
  return `<div class="kz-bar noprint"><button type="button" id="mbtn">☰ ${T('الدروس','Dersler','Lessons','שיעורים','Lektionen','Lessen')}</button><div class="kz-where" id="wbar">${whereHTML()}</div>${LGD()}</div><div class="kz-plat${st.hide?' kz-hide':''}" id="plat"><aside class="kz-side noprint" id="side">${sideHTML()}</aside><button type="button" class="kz-rail noprint" id="sshow"><b>☰</b>${T('إظهار الدروس','Dersleri göster','Show the lessons','הצג את השיעורים','Lektionen anzeigen','Lessen tonen')}</button><main class="kz-main${TEACHER?'':' kz-notags'}" id="main">${mainHTML()}</main></div>`}
 function chip(){const c=document.getElementById('namechip');if(!c)return;c.innerHTML=st.name?`الاسم: <b>${st.name.replace(/</g,'&lt;')}</b> <button type="button" id="chname">تغيير</button>`:''}
