@@ -5,5 +5,6 @@
 {"section":"ليفانت","game":"جداول الضرب","name":"levant","file":"darb-games","axes":[1,10,11,5],"code":"1111","link":"https://eng-nahed.github.io/darb-games.html?k=1111"},
 {"section":"ليفانت","game":"الجمع المركب","name":"levant","file":"jam3-murakkab1","code":"1111","link":"https://eng-nahed.github.io/jam3-murakkab1.html?k=1111"},
 
-{"section":"فكرة","game":"جداول الضرب","name":"fikra","file":"darb-games","axes":[9],"code":"2222","link":"https://eng-nahed.github.io/darb-games.html?k=2222"}
+{"section":"فكرة","game":"جداول الضرب","name":"fikra","file":"darb-games","axes":[9],"code":"2222","link":"https://eng-nahed.github.io/darb-games.html?k=2222"},
+{"section":"فكرة اول","game":"الجمع المركب","name":"fıkra1","file":"jam3-murakkab1","code":"1234","link":"https://eng-nahed.github.io/jam3-murakkab1.html?k=0000"}
 ]}
