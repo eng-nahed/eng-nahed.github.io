@@ -1,5 +1,5 @@
 {"groups":[
-{"code":"1111","game":"جداول الضرب","file":"darb-games","name":"levant","axes":[1,10,11,5],"link":"https://eng-nahed.github.io/darb-games.html?k=1111"},
-{"code":"2222","game":"جداول الضرب","file":"darb-games","name":"fikra","axes":[9],"link":"https://eng-nahed.github.io/darb-games.html?k=2222"},
-{"code":"1111","game":"الجمع المركب","file":"jam3-murakkab1","name":"levant","link":"https://eng-nahed.github.io/jam3-murakkab1.html?k=1111"}
+{"game":"جداول الضرب","name":"levant","file":"darb-games","axes":[1,10,11,5],"code":"1111","link":"https://eng-nahed.github.io/darb-games.html?k=1111"},
+{"game":"جداول الضرب","name":"fikra","file":"darb-games","axes":[9],"code":"2222","link":"https://eng-nahed.github.io/darb-games.html?k=2222"},
+{"game":"الجمع المركب","name":"levant","file":"jam3-murakkab1","code":"1111","link":"https://eng-nahed.github.io/jam3-murakkab1.html?k=1111"}
 ]}
